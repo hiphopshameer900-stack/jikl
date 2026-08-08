@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Can We Write Us Again?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="phone-frame" id="phone-frame">
+  <div class="phone-notch">
+    <div class="camera"></div>
+    <div class="speaker"></div>
+  </div>
+  <div class="status-bar">
+    <span id="phone-clock">9:41</span>
+    <div class="status-icons">📶 🔋</div>
+  </div>
+
+  <div id="app">
+
+    <div class="scene active" id="scene-home">
+      <div class="home-clock">
+        <h1 id="widget-time">09:41</h1>
+        <p>Sunday, August 9</p>
+      </div>
+
+      <div class="app-grid">
+        <div class="app-icon-wrapper" onclick="openMessagesApp()">
+          <div class="app-icon app-msg">💬</div>
+          <span>Messages</span>
+          <div class="badge">1</div>
+        </div>
+        <div class="app-icon-wrapper" onclick="showModal('📸 Photos', 'A place where quiet moments and happy memories stay safe.')">
+          <div class="app-icon app-photos">🖼️</div>
+          <span>Photos</span>
+        </div>
+        <div class="app-icon-wrapper" onclick="showModal('🎵 Music', 'Playing: Our Song.\n\nA reminder of the harmony we shared.')">
+          <div class="app-icon app-music">🎵</div>
+          <span>Music</span>
+        </div>
+        <div class="app-icon-wrapper" onclick="showModal('📝 Notes', 'Note Title: What We Learned\n\n- Communication matters\n- Patience brings peace\n- We grow better together')">
+          <div class="app-icon app-notes">📝</div>
+          <span>Notes</span>
+        </div>
+      </div>
+
+      <p class="home-prompt">Tap <strong>Messages</strong> to open Ammu's chat</p>
+    </div>
+
+    <div class="scene dark-scene" id="scene-1">
+      <div class="chat-header">
+        <div class="back-btn" onclick="goToHome()">‹</div>
+        <div class="avatar">❤️</div>
+        <div class="chat-contact">
+          <strong>Ammu</strong>
+          <small id="contact-status">online</small>
+        </div>
+      </div>
+
+      <div class="chat-area" id="chat-area">
+        </div>
+
+      <div class="chat-footer">
+        <button class="btn btn-glow pulse-anim" id="btn-s1" style="display: none;" onclick="nextScene(2)">♡ Walk With Me</button>
+      </div>
+    </div>
+
+    <div class="scene" id="scene-2">
+      <p class="scene-tag">DAY 1 — OUR BEGINNING</p>
+      <p class="scene-sub">We both started with simple hearts and genuine intentions...</p>
+      <div class="grid-memories">
+        <div class="memory-card interactive-card" onclick="triggerCardClick(this, '📸 First Photo', 'A simple moment where everything felt easy and light.')">📸 First Photo</div>
+        <div class="memory-card interactive-card" onclick="triggerCardClick(this, '💬 First Conversation', 'When talking felt natural and time just flew by.')">💬 First Chat</div>
+        <div class="memory-card interactive-card" onclick="triggerCardClick(this, '🎵 Our Song', 'A gentle reminder of the connection we naturally shared.')">🎵 Our Song</div>
+        <div class="memory-card interactive-card" onclick="triggerCardClick(this, '😂 Funny Moment', 'Shared laughter that made hard days feel much easier.')">😂 Shared Laughs</div>
+        <div class="memory-card interactive-card" onclick="triggerCardClick(this, '❤️ Special Moment', 'Quiet times when we both felt understood and safe.')">❤️ Special Moment</div>
+        <div class="memory-card interactive-card" onclick="triggerCardClick(this, '🌙 Late-Night Memory', 'Conversations that helped us learn who we really were.')">🌙 Late Nights</div>
+      </div>
+      <button class="btn" onclick="nextScene(3)">Continue...</button>
+    </div>
+
+    <div class="scene" id="scene-3">
+      <div class="crack-overlay"></div>
+      <p class="scene-sub">“Somewhere along the way, stress and misunderstandings created space between us.”</p>
+      <div class="door-list">
+        <div class="door-item interactive-card" onclick="triggerCardClick(this, 'MISUNDERSTANDINGS', 'Moments when words were taken differently than intended, causing silent distance.')">
+          <strong>🗣️ MISUNDERSTANDINGS</strong>
+        </div>
+        <div class="door-item interactive-card" onclick="triggerCardClick(this, 'UNSPOKEN HURT', 'Times when feelings weren\'t shared clearly, leaving both of us confused.')">
+          <strong>🎭 UNSPOKEN HURT</strong>
+        </div>
+        <div class="door-item interactive-card" onclick="triggerCardClick(this, 'LOST COMFORT', 'Actions that made us both feel guarded instead of relaxed.')">
+          <strong>💔 LOST COMFORT</strong>
+        </div>
+      </div>
+      <p class="note-text">No one intended to cause pain, but pressure built up. It's completely understandable why frustration and distance grew.</p>
+      <button class="btn" onclick="nextScene(4)">Looking From Your Perspective...</button>
+    </div>
+
+    <div class="scene dark-scene" id="scene-4">
+      <div class="her-world">
+        <div class="avatar-alone pulse-soft">👧🏻</div>
+        <div class="silent-text" id="her-thought-box">...</div>
+        <p class="her-subtext" id="her-subtext"></p>
+      </div>
+      <button class="btn btn-secondary" id="btn-s4-next" style="display: none;" onclick="nextScene(5)">Reflecting Together</button>
+    </div>
+
+    <div class="scene" id="scene-5">
+      <div class="chairs-container">
+        <div class="chair-box active-chair" id="chair-me">
+          <span class="chair-icon">🪑</span>
+          <strong>ME</strong>
+        </div>
+        <div class="chair-box" id="chair-you">
+          <span class="chair-icon">🪑</span>
+          <strong>YOU</strong>
+        </div>
+      </div>
+      <p class="chair-question" id="chair-q">Relationships require both people to feel heard, respected, and comfortable.</p>
+      <div class="chair-actions">
+        <button class="btn" id="btn-switch-chair" onclick="switchChairs()">Switch Perspective</button>
+        <button class="btn" id="btn-s5-next" style="display: none;" onclick="nextScene(6)">Moving Forward</button>
+      </div>
+    </div>
+
+    <div class="scene" id="scene-6">
+      <p class="scene-tag">CLEAR UNDERSTANDING</p>
+      <div class="box-items">
+        <div class="box-item"><strong>🤍 BETTER COMMUNICATION:</strong> No ignoring issues; we speak calmly and openly.</div>
+        <div class="box-item"><strong>🫶 MUTUAL RESPECT:</strong> Respecting boundaries and space whenever either of us needs it.</div>
+        <div class="box-item"><strong>🗣️ FULL TRANSPARENCY:</strong> Honest conversations so no doubts ever grow.</div>
+        <div class="box-item"><strong>🌙 LEARNING FROM THE PAST:</strong> Old mistakes stay in the past; they won't repeat.</div>
+        <div class="box-item"><strong>❤️ TEAMWORK:</strong> Facing difficulties together as partners, not opponents.</div>
+      </div>
+      <p class="note-text">“Growth means learning from where we drifted and ensuring it won't happen again.”</p>
+      <button class="btn" onclick="nextScene(7)">Our Shared Memories</button>
+    </div>
+
+    <div class="scene" id="scene-7">
+      <p class="scene-tag">MEMORIES WE SHARED</p>
+      <div class="grid-memories">
+        <div class="memory-card interactive-card" onclick="triggerCardClick(this, '💬 Easy Talks', 'The ease of reaching out and sharing our day without hesitation.')">💬 Easy Talks</div>
+        <div class="memory-card interactive-card" onclick="triggerCardClick(this, '😂 Shared Smiles', 'Inside jokes that belonged only to us.')">😂 Shared Smiles</div>
+        <div class="memory-card interactive-card" onclick="triggerCardClick(this, '😊 True Peace', 'Feeling grounded just knowing the other person was there.')">😊 True Peace</div>
+        <div class="memory-card interactive-card" onclick="triggerCardClick(this, '🔐 Trust', 'The quiet confidence we used to have in our bond.')">🔐 Mutual Trust</div>
+        <div class="memory-card interactive-card" onclick="triggerCardClick(this, '☕ Warmth', 'Simple moments that made everyday life better.')">☕ Simple Warmth</div>
+        <div class="memory-card interactive-card" onclick="triggerCardClick(this, '👤 Our Connection', 'The unique dynamic that made us great companions.')">👤 Our Connection</div>
+      </div>
+      <p class="note-text">“There was real good in what we built, and that value remains.”</p>
+      <button class="btn" onclick="nextScene(8)">Rebuilding A Healthy Path</button>
+    </div>
+
+    <div class="scene" id="scene-8">
+      <div class="bridge-container">
+        <div class="side-label">PAST LESSONS</div>
+        <div class="bridge-path" id="bridge-path">
+          <span class="bridge-piece">CLARITY</span>
+          <span class="bridge-piece">RESPECT</span>
+          <span class="bridge-piece">TRUST</span>
+        </div>
+        <div class="side-label">NEW START</div>
+      </div>
+      <p class="note-text">“We don't have to repeat old patterns. We can choose a much healthier, more mature way forward.”</p>
+      <button class="btn btn-glow" onclick="buildBridge(this)">Build The Bridge 🌉</button>
+      <button class="btn" id="btn-s8-next" style="display: none; margin-top: 10px;" onclick="nextScene(9)">A Balanced Note...</button>
+    </div>
+
+    <div class="scene" id="scene-9">
+      <div class="letter-envelope interactive-card" onclick="openLetter(event)">
+        <span>✉️ For Ammu</span>
+        <p style="font-size: 11px; color: #888; margin-top: 6px;">(Tap to read an honest message)</p>
+      </div>
+      <button class="btn btn-glow" id="btn-s9-next" style="display: none; margin-top: 20px;" onclick="nextScene(10)">Final Chapter</button>
+    </div>
+
+    <div class="scene dark-scene" id="scene-10">
+      <div class="sky-background">
+        <div class="moon pulse-soft">🌙</div>
+      </div>
+      <h3 style="color: #fff; margin-bottom: 6px;">CHAPTER 5 — A FRESH PERSPECTIVE</h3>
+      <p style="font-size: 13px; color: #aaa; margin-bottom: 16px;">“A new chapter built on mutual understanding and clear boundaries.”</p>
+
+      <div class="personal-ending" id="personal-ending" style="display: none;">
+        <p>“Equal respect. Better listening. Complete clarity. No repeating past errors.”</p>
+        <br>
+        <p class="highlight-text">Let's find our balance again, Ammu.</p>
+        <p>If you feel comfortable, let's take a small, fresh step forward together without pressure or expectations.</p>
+        <p class="highlight-text">Wishing us the best. ✨</p>
+        <br>
+        <button class="btn btn-glow" onclick="spawnHeartParticles(event); alert('Thank you for reading with an open heart.');">💗 START OUR FRESH CHAPTER</button>
+      </div>
+
+      <button class="btn btn-glow pulse-anim" id="btn-start-again" onclick="triggerChapter5(event)">♡ OPEN THE NEW CHAPTER</button>
+    </div>
+
+    <div class="modal" id="modal">
+      <div class="modal-content">
+        <h4 id="modal-title" style="margin-bottom: 8px;"></h4>
+        <p id="modal-body" style="font-size: 13px; color: #ccc; margin-bottom: 16px; text-align: left; line-height: 1.5; white-space: pre-line;"></p>
+        <button class="btn btn-secondary" style="padding: 6px 16px; font-size: 12px;" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="home-bar" onclick="goToHome()"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
